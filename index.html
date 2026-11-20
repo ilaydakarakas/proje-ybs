@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journaling</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="journal-board">
+    <header class="board-header">
+      <div class="journaling-title-box">
+        <img class="journaling-decoration journaling-decoration-left" src="desen.jpg" alt="" aria-hidden="true">
+        <h1 aria-label="JOURNALING">
+          <span>J</span><span>O</span><span>U</span><span>R</span><span>N</span><span>A</span><span>L</span><span>ı</span><span>N</span><span>G</span>
+        </h1>
+        <img class="journaling-decoration journaling-decoration-right" src="desen.jpg" alt="" aria-hidden="true">
+      </div>
+    </header>
+
+    <section class="sticker-strip" aria-label="Sticker alanı">
+      <img src="sticker yesil.png" alt="Renkli stickerlar">
+    </section>
+
+    <section class="paper">
+      <aside class="sidebar" aria-label="Journaling konuları">
+        <article class="memo-pad" aria-label="Journaling memo">
+          <div class="memo-tape" aria-hidden="true"></div>
+          <p>Journaling is the practice of bringing thoughts, feelings, and experiences together through writing. It goes far beyond simply recording memories or jotting down dated entries about your day. It allows you to express yourself in many different ways while boosting creativity and calming the mind.</p>
+        </article>
+        <nav>
+          <ul class="topic-list">
+            <li><a href="#">2027 ajanda önerileri</a></li>
+            <li><a href="#">journaling tarihi</a></li>
+            <li><a href="#">journal türleri</a></li>
+            <li><a href="#">junk journal nedir</a></li>
+            <li><a href="#">writing journal konu önerileri</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <div class="writing-area" aria-label="Boş yazı alanı">
+        <div class="defter-kutulari" aria-label="Not defterleri">
+          <button class="defter-kutu defter-kutu-sol" type="button" data-defter="defter1" aria-label="1. defteri aç">
+            <img src="defter1/defter1 sayfa1-2.webp" alt="1. defter">
+          </button>
+          <button class="defter-kutu defter-kutu-sag" type="button" data-defter="defter2" aria-label="2. defteri aç">
+            <img src="defter2/defter2 sayfa1-2.webp" alt="2. defter">
+          </button>
+        </div>
+        <section class="karakter-alani" aria-label="Karakter alanı">
+          <div class="karakter-sol">
+            <img src="karakter-sol.png" alt="Sol karakter">
+          </div>
+          <div class="karakter-sag" aria-hidden="true"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="defter-modal" id="defterModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Defter görünümü">
+    <div class="defter-modal-icerik" role="document">
+      <button class="defter-kapat" type="button" aria-label="Defteri kapat">×</button>
+      <div class="defter-sayfa-alani">
+        <div id="flipbookStage">
+          <div id="flipbookContainer"></div>
+        </div>
+      </div>
+      <div class="defter-kontrol">
+        <button class="defter-onceki" type="button">← Önceki</button>
+        <button class="defter-sonraki" type="button">Sonraki →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
