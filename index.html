@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -30,46 +30,42 @@
         </article>
         <nav>
           <ul class="topic-list">
-            <li><a href="#">2027 ajanda önerileri</a></li>
-            <li><a href="#">journaling tarihi</a></li>
-            <li><a href="#">journal türleri</a></li>
-            <li><a href="#">junk journal nedir</a></li>
-            <li><a href="#">writing journal konu önerileri</a></li>
+            <li><a href="#">2027 Planner Recommendations</a></li>
+            <li><a href="#">Types of Journals</a></li>
+            <li><a href="#">What Is a Junk Journal?</a></li>
+            <li><a href="#">Writing Journal Topic Ideas</a></li>
           </ul>
         </nav>
+        <div class="character-row" aria-label="Karakterler">
+          <img src="ily.png" alt="İly karakteri">
+          <img src="zera.png" alt="Zera karakteri">
+        </div>
       </aside>
-      <div class="writing-area" aria-label="Boş yazı alanı">
-        <div class="defter-kutulari" aria-label="Not defterleri">
-          <button class="defter-kutu defter-kutu-sol" type="button" data-defter="defter1" aria-label="1. defteri aç">
-            <img src="defter1/defter1 sayfa1-2.webp" alt="1. defter">
+      <div class="writing-area" aria-label="Defter önizlemeleri">
+        <div class="notebooks-showcase">
+          <button class="notebook-preview notebook-item notebook-1" type="button" data-notebook="defter1" aria-label="Defter 1'i aç">
+            <img src="defter1/defter1 sayfa1-2.jpg" alt="Birinci defterin ilk sayfaları">
           </button>
-          <button class="defter-kutu defter-kutu-sag" type="button" data-defter="defter2" aria-label="2. defteri aç">
-            <img src="defter2/defter2 sayfa1-2.webp" alt="2. defter">
+          <button class="notebook-preview notebook-item notebook-2" type="button" data-notebook="defter2" aria-label="Defter 2'yi aç">
+            <img src="defter2/defter2 sayfa1-2.jpg" alt="İkinci defterin ilk sayfaları">
           </button>
         </div>
-        <section class="karakter-alani" aria-label="Karakter alanı">
-          <div class="karakter-sol">
-            <img src="karakter-sol.png" alt="Sol karakter">
-          </div>
-          <div class="karakter-sag" aria-hidden="true"></div>
-        </section>
       </div>
     </section>
   </main>
 
-  <div class="defter-modal" id="defterModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Defter görünümü">
-    <div class="defter-modal-icerik" role="document">
-      <button class="defter-kapat" type="button" aria-label="Defteri kapat">×</button>
-      <div class="defter-sayfa-alani">
-        <div id="flipbookStage">
-          <div id="flipbookContainer"></div>
-        </div>
+  <div class="flipbook-modal" id="flipbookModal" aria-hidden="true">
+    <button class="flipbook-backdrop" type="button" data-close-flipbook aria-label="Defteri kapat"></button>
+    <section class="flipbook-dialog" role="dialog" aria-modal="true" aria-label="Etkileşimli defter">
+      <button class="flipbook-close" type="button" data-close-flipbook aria-label="Kapat">×</button>
+      <div class="flipbook-stage" id="flipbookStage">
+        <div id="flipbookContainer"></div>
       </div>
-      <div class="defter-kontrol">
-        <button class="defter-onceki" type="button">← Önceki</button>
-        <button class="defter-sonraki" type="button">Sonraki →</button>
+      <div class="flipbook-controls">
+        <button type="button" id="flipbookPrev">← Önceki</button>
+        <button type="button" id="flipbookNext">Sonraki →</button>
       </div>
-    </div>
+    </section>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>

@@ -1,163 +1,177 @@
-const defterGorselleri = {
+const notebooksData = {
   defter1: [
-    // Varsayılan test sayfaları: ilk taranmış açık defter görüntüsü
-    "defter1/defter1 sayfa1-2.webp",
-    // Diğer taranmış sayfaları buraya ekle:
-    "defter1/defter1 sayfa3-4.webp",
-    "defter1/defter1 sayfa5-6.webp",
-    "defter1/defter1 sayfa7-8.webp",
-    "defter1/defter1 sayfa9-10.webp",
-    "defter1/defter1 sayfa11-12.webp",
-    "defter1/defter1 sayfa13-14.webp",
-    "defter1/defter1 sayfa15-16.webp"
+    "defter1/defter1 sayfa1-2.jpg",
+    "defter1/defter1 sayfa3-4.jpg",
+    "defter1/defter1 sayfa5-6.jpg",
+    "defter1/defter1 sayfa7-8.jpg",
+    "defter1/defter1 sayfa9-10.jpg",
+    "defter1/defter1 sayfa11-12.jpg",
+    "defter1/defter1 sayfa13-14.jpg",
+    "defter1/defter1 sayfa15-16.jpg"
   ],
   defter2: [
-    // Varsayılan test sayfaları: ikinci defterin ilk taranmış görüntüsü
-    "defter2/defter2 sayfa1-2.webp",
-    // Diğer taranmış sayfaları buraya ekle:
-    "defter2/defter2 sayfa3-4.webp",
-    "defter2/defter2 sayfa5-6.webp",
-    "defter2/defter2 sayfa7-8.webp",
-    "defter2/defter2 sayfa9-10.webp",
-    "defter2/defter2 sayfa11-12.webp",
-    "defter2/defter2 sayfa13-14.webp",
-    "defter2/defter2 sayfa15-16.webp"
+    "defter2/defter2 sayfa1-2.jpg",
+    "defter2/defter2 sayfa3-4.jpg",
+    "defter2/defter2 sayfa5-6.jpg",
+    "defter2/defter2 sayfa7-8.jpg",
+    "defter2/defter2 sayfa9-10.jpg",
+    "defter2/defter2 sayfa11-12.jpg",
+    "defter2/defter2 sayfa13-14.jpg",
+    "defter2/defter2 sayfa15-16.jpg"
   ]
 };
 
-const modal = document.querySelector("#defterModal");
-let sayfaAlani = document.querySelector("#flipbookContainer");
-const kapanisButonu = document.querySelector(".defter-kapat");
-const oncekiButon = document.querySelector(".defter-onceki");
-const sonrakiButon = document.querySelector(".defter-sonraki");
-let pageFlip = null;
-let flipbookContainer = null;
+const flipbookModal = document.getElementById("flipbookModal");
+const flipbookStage = document.getElementById("flipbookStage");
+let pageFlipInstance = null;
 
-async function rotateImage90(src) {
-  const image = await new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = reject;
-    img.src = src;
+function loadNotebookImage(imagePath) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = () => reject(new Error(`Görsel yüklenemedi: ${imagePath}`));
+    image.src = imagePath;
   });
-
-  const canvas = document.createElement("canvas");
-  canvas.width = image.naturalHeight;
-  canvas.height = image.naturalWidth;
-
-  const context = canvas.getContext("2d");
-  context.translate(canvas.width, 0);
-  context.rotate(Math.PI / 2);
-  context.drawImage(image, 0, 0);
-
-  return canvas.toDataURL("image/webp", 0.92);
 }
 
-function getDefterBoyutu() {
-  if (window.innerWidth < 768) {
-    const width = Math.min(window.innerWidth * 0.92, 840);
-    return { width: Math.round(width), height: Math.round(width * 0.70) };
-  }
+function splitSpreadIntoPages(image) {
+  const pageWidth = Math.ceil(image.naturalWidth / 2);
+  const sourcePageWidth = image.naturalWidth / 2;
 
-  const width = Math.min(1080, window.innerWidth * 0.82);
-  return { width: Math.round(width), height: Math.round(width / 1.42) };
-}
+  return [0, 1].map((pageIndex) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = pageWidth;
+    canvas.height = image.naturalHeight;
 
-function modalBoyutunuGuncelle() {
-  if (!pageFlip) return;
-  const boyut = getDefterBoyutu();
-  pageFlip.update({ width: boyut.width, height: boyut.height, size: "fixed" });
-}
-
-async function defterAc(defterAdi) {
-  const gorseller = defterGorselleri[defterAdi] || [];
-  if (!gorseller.length) return;
-
-  modal.classList.add("is-open", "active");
-  modal.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-
-  if (pageFlip) {
-    pageFlip.destroy();
-    pageFlip = null;
-  }
-
-  const stage = document.querySelector("#flipbookStage");
-  stage.innerHTML = '<div id="flipbookContainer"></div>';
-  flipbookContainer = document.querySelector("#flipbookContainer");
-  sayfaAlani = flipbookContainer;
-
-  requestAnimationFrame(() => requestAnimationFrame(async () => {
-    if (!modal.classList.contains("is-open")) return;
-    if (typeof window.St === "undefined" || typeof window.St.PageFlip !== "function") {
-      console.error("StPageFlip kütüphanesi yüklenmedi.");
-      return;
+    const context = canvas.getContext("2d");
+    if (!context) {
+      throw new Error("Defter sayfası hazırlanamadı.");
     }
 
-    const boyut = getDefterBoyutu();
-    const containerWidth = Math.round(Math.min(1080, window.innerWidth * 0.92));
-    const containerHeight = Math.round(
-      window.innerWidth < 768
-        ? containerWidth * 0.70
-        : Math.min(760, window.innerHeight * 0.75)
+    context.drawImage(
+      image,
+      pageIndex * sourcePageWidth,
+      0,
+      sourcePageWidth,
+      image.naturalHeight,
+      0,
+      0,
+      pageWidth,
+      image.naturalHeight
     );
 
-    sayfaAlani.style.width = `${containerWidth}px`;
-    sayfaAlani.style.height = `${containerHeight}px`;
-
-    try {
-      const rotatedGorseller = await Promise.all(gorseller.map(rotateImage90));
-      sayfaAlani.innerHTML = "";
-
-      pageFlip = new window.St.PageFlip(sayfaAlani, {
-        width: boyut.width,
-        height: boyut.height,
-        size: "fixed",
-        usePortrait: true,
-        showCover: false,
-        useMouseEvents: true,
-        mobileScrollSupport: true,
-        drawShadow: true,
-        startZIndex: 10,
-        flippingTime: 700,
-        maxShadowOpacity: 0.35,
-        startPage: 0,
-      });
-
-      pageFlip.loadFromImages(rotatedGorseller);
-    } catch (error) {
-      console.error("Defter açılırken hata oluştu:", error);
-    }
-  }));
+    return canvas.toDataURL("image/jpeg", 0.95);
+  });
 }
 
-function defterKapat() {
-  modal.classList.remove("is-open", "active");
-  modal.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-  if (pageFlip) {
-    pageFlip.destroy();
-    pageFlip = null;
+function fitBookToViewport(aspectRatio) {
+  const isMobile = window.matchMedia("(max-width: 768px)").matches;
+  const maxWidth = window.innerWidth * (isMobile ? 0.92 : 0.82);
+  const maxHeight = window.innerHeight * (isMobile ? 0.72 : 0.76);
+  let bookWidth = maxWidth;
+  let bookHeight = bookWidth / aspectRatio;
+
+  if (bookHeight > maxHeight) {
+    bookHeight = maxHeight;
+    bookWidth = bookHeight * aspectRatio;
   }
+
+  return {
+    width: Math.floor(bookWidth),
+    height: Math.floor(bookHeight)
+  };
 }
 
-document.querySelectorAll("[data-defter]").forEach((buton) => {
-  buton.addEventListener("click", () => defterAc(buton.dataset.defter));
+async function openNotebook(notebookId) {
+  const images = notebooksData[notebookId];
+  if (!images || images.length === 0) {
+    throw new Error(`Defter bulunamadı: ${notebookId}`);
+  }
+
+  if (pageFlipInstance) {
+    pageFlipInstance.destroy();
+    pageFlipInstance = null;
+  }
+  flipbookStage.innerHTML = '<div id="flipbookContainer"></div>';
+
+  const spreadImages = await Promise.all(images.map(loadNotebookImage));
+  const maxWidth = Math.max(...spreadImages.map((page) => page.naturalWidth));
+  const maxHeight = Math.max(...spreadImages.map((page) => page.naturalHeight));
+  const aspectRatio = maxWidth / maxHeight;
+  const bookSize = fitBookToViewport(aspectRatio);
+  const pageImages = spreadImages.flatMap(splitSpreadIntoPages);
+  const container = document.getElementById("flipbookContainer");
+
+  flipbookStage.style.width = `${bookSize.width}px`;
+  flipbookStage.style.height = `${bookSize.height}px`;
+  container.style.width = `${bookSize.width}px`;
+  container.style.height = `${bookSize.height}px`;
+
+  flipbookModal.classList.add("is-open");
+  flipbookModal.setAttribute("aria-hidden", "false");
+
+  if (!window.St || !window.St.PageFlip) {
+    throw new Error("StPageFlip kütüphanesi yüklenemedi.");
+  }
+
+  pageFlipInstance = new window.St.PageFlip(container, {
+    width: bookSize.width / 2,
+    height: bookSize.height,
+    size: "fixed",
+    minWidth: bookSize.width / 2,
+    maxWidth: bookSize.width / 2,
+    minHeight: bookSize.height,
+    maxHeight: bookSize.height,
+    usePortrait: false,
+    showCover: false,
+    flippingTime: 700,
+    drawShadow: true,
+    maxShadowOpacity: 0.4,
+    mobileScrollSupport: false
+  });
+  pageFlipInstance.loadFromImages(pageImages);
+}
+
+function closeNotebook() {
+  if (pageFlipInstance) {
+    pageFlipInstance.destroy();
+    pageFlipInstance = null;
+  }
+  flipbookModal.classList.remove("is-open");
+  flipbookModal.setAttribute("aria-hidden", "true");
+  flipbookStage.innerHTML = '<div id="flipbookContainer"></div>';
+}
+
+document.querySelectorAll(".notebook-preview").forEach((preview) => {
+  preview.addEventListener("click", () => {
+    openNotebook(preview.dataset.notebook).catch((error) => {
+      console.error(error);
+      closeNotebook();
+      window.alert(error.message);
+    });
+  });
 });
 
-kapanisButonu.addEventListener("click", defterKapat);
-modal.addEventListener("click", (event) => {
-  if (event.target === modal) defterKapat();
+document.querySelectorAll("[data-close-flipbook]").forEach((button) => {
+  button.addEventListener("click", closeNotebook);
 });
 
-oncekiButon.addEventListener("click", () => pageFlip?.flipPrev());
-sonrakiButon.addEventListener("click", () => pageFlip?.flipNext());
+document.getElementById("flipbookPrev").addEventListener("click", () => {
+  if (pageFlipInstance) pageFlipInstance.flipPrev("bottom");
+});
+
+document.getElementById("flipbookNext").addEventListener("click", () => {
+  if (pageFlipInstance) pageFlipInstance.flipNext("bottom");
+});
 
 document.addEventListener("keydown", (event) => {
-  if (!modal.classList.contains("active")) return;
-  if (event.key === "Escape") defterKapat();
-  if (event.key === "ArrowLeft") pageFlip?.flipPrev();
-  if (event.key === "ArrowRight") pageFlip?.flipNext();
-});
+  if (!flipbookModal.classList.contains("is-open")) return;
 
-window.addEventListener("resize", modalBoyutunuGuncelle);
+  if (event.key === "Escape") {
+    closeNotebook();
+  } else if (event.key === "ArrowLeft" && pageFlipInstance) {
+    pageFlipInstance.flipPrev("bottom");
+  } else if (event.key === "ArrowRight" && pageFlipInstance) {
+    pageFlipInstance.flipNext("bottom");
+  }
+});
