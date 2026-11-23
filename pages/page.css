@@ -1,0 +1,224 @@
+@font-face {
+  font-family: "Singsong";
+  src: url("../fonts/Singsong.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lambada";
+  src: url("../fonts/Lambada Std Regular/Lambada Std Regular.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roca";
+  src: url("../fonts/FontsFree-Net-Roca-Two-Bold.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --cream: #F9F1E3;
+  --paper: #FBF4E4;
+  --pink-light: #F9DBE9;
+  --pink: #E8BFD6;
+  --sage: #B5B887;
+  --brown: #6B4A3A;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: "Roca", Georgia, serif;
+}
+
+.subpage-header {
+  position: relative;
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  padding: 52px 24px 42px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(232, 191, 214, 0.62) 0,
+      rgba(232, 191, 214, 0.62) 36px,
+      transparent 36px,
+      transparent 72px
+    ),
+    var(--pink-light);
+  border-bottom: 3px solid var(--pink);
+}
+
+.subpage-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  height: 8px;
+  background: var(--sage);
+}
+
+.subpage-header h1 {
+  margin: 0;
+  max-width: 920px;
+  color: var(--brown);
+  font-family: "Singsong", "Bradley Hand", "Segoe Print", cursive;
+  font-size: clamp(38px, 7vw, 72px);
+  font-weight: 400;
+  line-height: 1.05;
+  text-align: center;
+}
+
+.back-link {
+  position: absolute;
+  left: 24px;
+  top: 24px;
+  z-index: 1;
+  color: var(--brown);
+  font-family: "Lambada", "Segoe Print", cursive;
+  text-decoration: none;
+}
+
+.back-link:hover,
+.back-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.subpage-main {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0 64px;
+}
+
+.intro {
+  max-width: 820px;
+  margin: 0 0 36px;
+  font-family: "Roca", Georgia, serif;
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.7;
+}
+
+.documents-section h2,
+.content-section h2 {
+  margin: 0 0 18px;
+  color: var(--brown);
+  font-family: "Singsong", "Bradley Hand", "Segoe Print", cursive;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 400;
+}
+
+.document-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 42px;
+}
+
+.document-card,
+.content-section article {
+  border: 2px solid var(--pink);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 0 8px 18px rgba(107, 74, 58, 0.12);
+}
+
+.document-card {
+  display: flex;
+  min-height: 190px;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.document-card h3,
+.content-section h3 {
+  margin: 0 0 10px;
+  color: var(--brown);
+  font-family: "Roca", Georgia, serif;
+}
+
+.document-card p {
+  flex: 1;
+  margin: 0 0 18px;
+  line-height: 1.55;
+}
+
+.document-card a {
+  align-self: flex-start;
+  padding: 9px 14px;
+  border: 1px solid var(--pink);
+  border-radius: 999px;
+  background: var(--pink-light);
+  color: var(--brown);
+  font-family: "Lambada", "Segoe Print", cursive;
+  text-decoration: none;
+}
+
+.document-card a:hover,
+.document-card a:focus-visible {
+  background: var(--pink);
+  outline: 2px solid var(--brown);
+  outline-offset: 3px;
+}
+
+.content-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.content-section > h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+.content-section article {
+  padding: 22px;
+}
+
+.content-section article p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .document-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .subpage-header {
+    min-height: 150px;
+    padding: 70px 16px 34px;
+  }
+
+  .subpage-main {
+    width: min(100% - 24px, 1120px);
+    padding-top: 34px;
+  }
+
+  .back-link {
+    left: 16px;
+    top: 18px;
+  }
+
+  .document-grid,
+  .content-section {
+    grid-template-columns: 1fr;
+  }
+}
