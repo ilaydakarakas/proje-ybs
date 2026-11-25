@@ -5,28 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Writing Journal Topic Ideas</title>
   <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="writing-ideas.css">
 </head>
-<body>
+<body class="writing-ideas-page">
   <header class="subpage-header">
     <a class="back-link" href="../index.html">← Home</a>
-    <h1 lang="en">Writing Journal Topic Ideas</h1>
+    <h1 lang="en">WRITING JOURNAL TOPIC IDEAS</h1>
   </header>
   <main class="subpage-main">
-    <p class="intro">Günlük yazmaya ilham verecek kısa konu listeleri, sorular ve yazı başlatıcıları burada yer alabilir.</p>
-    <section class="documents-section" aria-labelledby="documents-topics">
-      <h2 id="documents-topics">Belgeler</h2>
-      <div class="document-grid">
-        <article class="document-card"><h3>Örnek belge 1</h3><p>Günlük yazma soruları için kısa açıklama.</p><a href="#">Aç</a></article>
-        <article class="document-card"><h3>Örnek belge 2</h3><p>Haftalık yansıtma başlatıcıları için kısa açıklama.</p><a href="#">Aç</a></article>
-        <article class="document-card"><h3>Örnek belge 3</h3><p>Yaratıcı yazı konuları için kısa açıklama.</p><a href="#">Aç</a></article>
-      </div>
-    </section>
-    <section class="content-section">
-      <h2>Konular</h2>
-      <article><h3>Günlük Yansımalar</h3><p>Bugün seni ne mutlu etti, ne zorladı ve bundan ne öğrendin gibi soruları yanıtlayabilirsin.</p></article>
-      <article><h3>Geçmiş ve Anılar</h3><p>Unutulmayacak bir an, sevilen bir nesne veya nostaljik bir yerden yola çıkabilirsin.</p></article>
-      <article><h3>Gelecek Hayaller</h3><p>Hedeflerini, ideal bir günü veya önümüzdeki yıl içinde denemek istediğin yeni şeyleri yazabilirsin.</p></article>
+    <section class="topic-picker" aria-label="Journal topic picker">
+      <p class="topic-picker__selection" id="selected-topic" aria-live="polite" aria-atomic="true">
+        Pick a topic below or press shuffle
+      </p>
+      <button class="topic-picker__shuffle" id="shuffle-topics" type="button">Shuffle</button>
+      <ul class="topic-picker__list" id="topic-list" aria-label="Journal topics"></ul>
     </section>
   </main>
+  <script src="topic-picker.js" defer></script>
 </body>
 </html>
