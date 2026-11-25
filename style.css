@@ -822,13 +822,28 @@ body {
   box-shadow: none !important;
 }
 
-#flipbookContainer img {
-  width: 100%;
+.page {
+  overflow: hidden;
+  position: relative;
+}
+
+.page-left img {
+  width: 200%;
+  max-width: none;
   height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
   object-fit: contain;
 }
 
-#flipbookContainer .page img {
+.page-right img {
+  width: 200%;
+  max-width: none;
+  height: 100%;
+  position: absolute;
+  left: -100%;
+  top: 0;
   object-fit: contain;
   background: transparent;
   background-color: transparent;

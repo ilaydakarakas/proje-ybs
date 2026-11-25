@@ -34,36 +34,6 @@ function loadNotebookImage(imagePath) {
   });
 }
 
-function splitSpreadIntoPages(image) {
-  const pageWidth = Math.ceil(image.naturalWidth / 2);
-  const sourcePageWidth = image.naturalWidth / 2;
-
-  return [0, 1].map((pageIndex) => {
-    const canvas = document.createElement("canvas");
-    canvas.width = pageWidth;
-    canvas.height = image.naturalHeight;
-
-    const context = canvas.getContext("2d");
-    if (!context) {
-      throw new Error("Defter sayfası hazırlanamadı.");
-    }
-
-    context.drawImage(
-      image,
-      pageIndex * sourcePageWidth,
-      0,
-      sourcePageWidth,
-      image.naturalHeight,
-      0,
-      0,
-      pageWidth,
-      image.naturalHeight
-    );
-
-    return canvas.toDataURL("image/jpeg", 0.95);
-  });
-}
-
 function fitBookToViewport(aspectRatio) {
   const isMobile = window.matchMedia("(max-width: 768px)").matches;
   const maxWidth = window.innerWidth * (isMobile ? 0.92 : 0.82);
@@ -99,8 +69,21 @@ async function openNotebook(notebookId) {
   const maxHeight = Math.max(...spreadImages.map((page) => page.naturalHeight));
   const aspectRatio = maxWidth / maxHeight;
   const bookSize = fitBookToViewport(aspectRatio);
-  const pageImages = spreadImages.flatMap(splitSpreadIntoPages);
   const container = document.getElementById("flipbookContainer");
+  const pages = images.flatMap((imagePath) => {
+    return ["page-left", "page-right"].map((pageClass) => {
+      const page = document.createElement("div");
+      page.className = `page ${pageClass}`;
+
+      const image = document.createElement("img");
+      image.src = imagePath;
+      image.alt = "";
+      page.appendChild(image);
+
+      return page;
+    });
+  });
+  pages.forEach((page) => container.appendChild(page));
 
   flipbookStage.style.width = `${bookSize.width}px`;
   flipbookStage.style.height = `${bookSize.height}px`;
@@ -129,7 +112,7 @@ async function openNotebook(notebookId) {
     maxShadowOpacity: 0.4,
     mobileScrollSupport: false
   });
-  pageFlipInstance.loadFromImages(pageImages);
+  pageFlipInstance.loadFromHTML(pages);
 }
 
 function closeNotebook() {
