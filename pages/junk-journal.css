@@ -1,0 +1,356 @@
+@font-face {
+  font-family: "Aprila";
+  src: url("../Aprila-Font/Aprila-Medium.otf") format("opentype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+.junk-journal-page {
+  min-height: 100dvh;
+  background: var(--cream);
+  color: #39343A;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.junk-journal-main {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 64px;
+}
+
+.junk-paper {
+  position: relative;
+  min-width: 0;
+  padding: clamp(32px, 5vw, 64px);
+  padding-bottom: 84px;
+  border: 1px solid #D2D1CE;
+  background: var(--cream);
+  box-shadow: 0 10px 24px rgba(45, 43, 41, 0.12);
+}
+
+.junk-section {
+  min-width: 0;
+  margin: 0 0 30px;
+}
+
+.junk-section h2 {
+  margin: 0 0 14px;
+  color: #49364D;
+  font: 400 clamp(26px, 3.2vw, 36px)/1.2 "Aprila", "Singsong", "Lambada", "Segoe Print", cursive;
+  text-transform: lowercase;
+}
+
+.junk-section p,
+.junk-section li {
+  font-size: clamp(15px, 1.35vw, 18px);
+  line-height: 1.65;
+}
+
+.junk-section p {
+  margin: 0 0 16px;
+}
+
+.junk-text-flow::after {
+  display: table;
+  clear: both;
+  content: "";
+}
+
+.junk-image-trigger {
+  display: block;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: zoom-in;
+}
+
+.junk-image-trigger:focus-visible {
+  outline: 2px solid #A93466;
+  outline-offset: 4px;
+}
+
+.junk-image-trigger img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 5px 8px rgba(45, 43, 41, 0.2));
+}
+
+.junk-snoopy-image {
+  float: right;
+  width: min(calc(34% + 84px), 384px);
+  margin: 4px 0 20px 28px;
+  transform: rotate(3deg);
+}
+
+.junk-sunny-image {
+  float: left;
+  width: min(calc(36% + 84px), 404px);
+  margin: 8px 28px 20px 0;
+  transform: rotate(-8deg);
+}
+
+.junk-snoopy-image,
+.junk-sunny-image {
+  --frame-inset: 42px;
+  position: relative;
+  isolation: isolate;
+  padding: var(--frame-inset);
+}
+
+.junk-snoopy-image::before,
+.junk-sunny-image::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border: var(--frame-inset) solid transparent;
+  border-image-source: url("../assets/junk-journal/gingham-scalloped-frame.png");
+  border-image-slice: 48 fill;
+  border-image-width: var(--frame-inset);
+  border-image-repeat: round;
+  content: "";
+  pointer-events: none;
+}
+
+.junk-snoopy-image img,
+.junk-sunny-image img {
+  position: relative;
+  z-index: 1;
+}
+
+.junk-history {
+  margin-top: 40px;
+}
+
+.junk-supplies {
+  margin-top: 34px;
+  margin-bottom: 0;
+}
+
+.junk-supplies h2,
+.junk-supplies h3 {
+  text-align: center;
+}
+
+.junk-supplies-image {
+  width: min(76%, 760px);
+  margin: 8px auto 28px;
+}
+
+.junk-supplies h3 {
+  margin: 0 0 14px;
+  color: #6B4A3A;
+  font: 500 clamp(22px, 2.7vw, 30px)/1.25 "Aprila", "Lambada", "Segoe Print", cursive;
+}
+
+.junk-materials {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.junk-materials ul {
+  margin: 0;
+  padding-left: 24px;
+}
+
+.junk-comparison {
+  margin: 0;
+}
+
+.junk-comparison .junk-text-flow {
+  min-height: 520px;
+}
+
+.junk-comparison-image {
+  float: right;
+  width: min(48%, 520px);
+  margin: 4px 0 24px 28px;
+  transform: rotate(1deg);
+}
+
+.junk-comparison-image img {
+  filter: drop-shadow(0 8px 12px rgba(45, 43, 41, 0.18));
+}
+
+.junk-lightbox {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.junk-lightbox.is-open {
+  display: flex;
+}
+
+.junk-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: rgba(24, 28, 33, 0.88);
+  cursor: zoom-out;
+}
+
+.junk-lightbox-dialog {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  max-width: 100vw;
+  max-height: 100dvh;
+  align-items: center;
+  justify-content: center;
+  padding: 52px 72px;
+}
+
+.junk-lightbox-image {
+  display: block;
+  max-width: min(86vw, 1100px);
+  max-height: 84vh;
+  object-fit: contain;
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.35);
+}
+
+.junk-lightbox-control {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 50%;
+  background: rgba(34, 39, 45, 0.82);
+  color: #fff;
+  font: 32px/1 Georgia, serif;
+  cursor: pointer;
+}
+
+.junk-lightbox-control:hover,
+.junk-lightbox-control:focus-visible {
+  background: rgba(34, 39, 45, 0.98);
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.junk-lightbox-close {
+  top: 12px;
+  right: 16px;
+}
+
+.junk-lightbox-previous {
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.junk-lightbox-next {
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+@media (max-width: 900px) {
+  .junk-paper {
+    padding: 54px 34px 78px;
+  }
+
+  .junk-snoopy-image {
+    width: min(calc(34% + 84px), 334px);
+  }
+
+  .junk-sunny-image {
+    width: min(calc(36% + 84px), 354px);
+  }
+
+  .junk-supplies-image {
+    width: 84%;
+  }
+
+  .junk-materials {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .junk-journal-main {
+    width: calc(100% - 20px);
+    padding: 12px 0 32px;
+  }
+
+  .junk-paper {
+    padding: 56px 18px 70px;
+  }
+
+  .junk-section {
+    margin-bottom: 28px;
+  }
+
+  .junk-snoopy-image,
+  .junk-sunny-image {
+    --frame-inset: 24px;
+  }
+
+  .junk-snoopy-image,
+  .junk-sunny-image,
+  .junk-supplies-image,
+  .junk-comparison-image {
+    float: none;
+    width: 100%;
+    max-width: none;
+    margin: 12px auto 22px;
+    transform: none;
+  }
+
+  .junk-history {
+    margin-top: 28px;
+  }
+
+  .junk-materials {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .junk-comparison .junk-text-flow {
+    min-height: 0;
+  }
+
+  .junk-lightbox-dialog {
+    padding: 52px 46px;
+  }
+
+  .junk-lightbox-image {
+    max-width: 88vw;
+    max-height: 78vh;
+  }
+
+  .junk-lightbox-control {
+    width: 38px;
+    height: 38px;
+    font-size: 27px;
+  }
+
+  .junk-lightbox-close {
+    top: 10px;
+    right: 10px;
+  }
+
+  .junk-lightbox-previous {
+    left: 5px;
+  }
+
+  .junk-lightbox-next {
+    right: 5px;
+  }
+}
