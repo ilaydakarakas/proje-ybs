@@ -214,7 +214,7 @@ document.querySelectorAll("[data-planner-link]").forEach((placeholder) => {
 });
 
 const plannerCards = document.getElementById("plannerCards");
-const plannerImageFolder = "../planner%20/";
+const plannerImageFolder = "../planner/";
 
 function createPhoto(photo, className) {
   const figure = document.createElement("figure");
