@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Writing Journal Topic Ideas</title>
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="writing-ideas.css">
+</head>
+<body class="writing-ideas-page">
+  <header class="subpage-header">
+    <a class="back-link" href="../index.html">← Home</a>
+    <h1 lang="en">WRITING JOURNAL TOPIC IDEAS</h1>
+  </header>
+  <main class="subpage-main">
+    <section class="topic-picker" aria-label="Journal topic picker">
+      <p class="topic-picker__selection" id="selected-topic" aria-live="polite" aria-atomic="true">
+        Pick a topic below or press shuffle
+      </p>
+      <button class="topic-picker__shuffle" id="shuffle-topics" type="button">Shuffle</button>
+      <ul class="topic-picker__list" id="topic-list" aria-label="Journal topics"></ul>
+    </section>
+  </main>
+  <script src="topic-picker.js" defer></script>
+</body>
+</html>

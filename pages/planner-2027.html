@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027 Planner Recommendations</title>
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="planner-2027.css">
+</head>
+<body class="planner-body">
+  <header class="subpage-header planner-header">
+    <a class="back-link" href="../index.html">← Home</a>
+    <div class="planner-title-frame">
+      <img class="planner-clip" src="../assets/planner/clip.png" alt="" aria-hidden="true">
+      <h1>2027 planner recommendations</h1>
+      <div class="planner-buttons" aria-hidden="true">
+        <img src="../assets/planner/button-heart.png" alt="" loading="lazy">
+        <img src="../assets/planner/button-flower.png" alt="" loading="lazy">
+        <img src="../assets/planner/button-star.png" alt="" loading="lazy">
+      </div>
+    </div>
+  </header>
+
+  <main class="subpage-main planner-main">
+    <section class="planner-cards" id="plannerCards" aria-label="Planner recommendations"></section>
+    <article class="planner-card planner-final-card planner-reveal" aria-label="Other planner brands">
+      <img class="planner-tape" src="../assets/planner/tape-other-brands.png" alt="" aria-hidden="true" loading="lazy">
+      <p>
+        In addition to these, brands such as
+        <span data-planner-link="paperora">Paperora</span>,
+        <span data-planner-link="mattNotebook">Matt Notebook</span>,
+        and
+        <span data-planner-link="victoriasJournals">Victorias Journals</span>
+        also offer a wide variety of planners to suit everyone's needs.
+      </p>
+    </article>
+  </main>
+  <div class="planner-lightbox" id="plannerLightbox" aria-hidden="true">
+    <button class="planner-lightbox-backdrop" type="button" data-lightbox-backdrop aria-label="Close image viewer"></button>
+    <section class="planner-lightbox-dialog" role="dialog" aria-modal="true" aria-label="Planner image viewer">
+      <button class="planner-lightbox-control planner-lightbox-close" id="plannerLightboxClose" type="button" aria-label="Close image viewer">×</button>
+      <button class="planner-lightbox-control planner-lightbox-previous" type="button" data-lightbox-previous aria-label="Previous image">‹</button>
+      <img class="planner-lightbox-image" id="plannerLightboxImage" alt="">
+      <button class="planner-lightbox-control planner-lightbox-next" type="button" data-lightbox-next aria-label="Next image">›</button>
+    </section>
+  </div>
+  <script src="planner-2027.js"></script>
+</body>
+</html>

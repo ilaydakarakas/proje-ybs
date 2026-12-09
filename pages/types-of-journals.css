@@ -1,0 +1,245 @@
+:root {
+  --journal-img-size: 180px;
+}
+
+@font-face {
+  font-family: "Aprila";
+  src: url("../Aprila-Font/Aprila-Medium.otf") format("opentype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+.journal-types-page {
+  min-height: 100dvh;
+}
+
+.journal-types-banner {
+  position: relative;
+  width: 100%;
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 48px 24px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(232, 191, 214, 0.72) 0 42px,
+      rgba(249, 219, 233, 0.9) 42px 84px
+    );
+  border-bottom: 4px solid #E8BFD6;
+}
+
+.journal-types-banner-placeholder {
+  position: absolute;
+  inset: 18px 5%;
+  display: grid;
+  place-items: center;
+  border: 2px dashed rgba(107, 74, 58, 0.42);
+  background: linear-gradient(135deg, rgba(251, 244, 228, 0.82), rgba(232, 191, 214, 0.44));
+  color: rgba(107, 74, 58, 0.48);
+  font: 24px "Roca", Georgia, serif;
+}
+
+.journal-types-banner h1 {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin: 0;
+  padding: 18px 28px;
+  background: rgba(251, 244, 228, 0.86);
+  color: #6B4A3A;
+  font: 400 clamp(36px, 7vw, 76px)/1.1 "Singsong", "Bradley Hand", cursive;
+  text-align: center;
+}
+
+.journal-types-home-link {
+  position: absolute;
+  z-index: 2;
+  top: 26px;
+  left: 28px;
+  color: #6B4A3A;
+  font-family: "Aprila", sans-serif;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.journal-types-home-link:focus-visible {
+  outline: 2px solid #6B4A3A;
+  outline-offset: 4px;
+}
+
+.journal-type-list {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 34px 0 60px;
+}
+
+.journal-type-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  min-height: var(--journal-img-size);
+  margin: 0 0 28px;
+}
+
+.photo-frame {
+  --b: 9px;
+  --c: rgba(160, 185, 140, 0.55);
+  position: relative;
+  box-sizing: border-box;
+  flex: 0 0 var(--journal-img-size);
+  width: var(--journal-img-size);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  border: none;
+  color: #6B4A3A;
+  font: 24px "Roca", Georgia, serif;
+}
+
+.photo-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: #F7FAF1;
+  background-image:
+    linear-gradient(90deg, var(--c) 50%, transparent 50%),
+    linear-gradient(var(--c) 50%, transparent 50%);
+  background-size: 16px 16px;
+  -webkit-mask:
+    radial-gradient(circle at 50% 50%, #000 var(--b), #0000 calc(var(--b) + 0.5px)) 0 0 / calc(var(--b) * 2) calc(var(--b) * 2) repeat-x,
+    radial-gradient(circle at 50% 50%, #000 var(--b), #0000 calc(var(--b) + 0.5px)) 0 100% / calc(var(--b) * 2) calc(var(--b) * 2) repeat-x,
+    radial-gradient(circle at 50% 50%, #000 var(--b), #0000 calc(var(--b) + 0.5px)) 0 0 / calc(var(--b) * 2) calc(var(--b) * 2) repeat-y,
+    radial-gradient(circle at 50% 50%, #000 var(--b), #0000 calc(var(--b) + 0.5px)) 100% 0 / calc(var(--b) * 2) calc(var(--b) * 2) repeat-y,
+    linear-gradient(#000, #000) center / calc(100% - var(--b) * 2) calc(100% - var(--b) * 2) no-repeat;
+  mask:
+    radial-gradient(circle at 50% 50%, #000 var(--b), #0000 calc(var(--b) + 0.5px)) 0 0 / calc(var(--b) * 2) calc(var(--b) * 2) repeat-x,
+    radial-gradient(circle at 50% 50%, #000 var(--b), #0000 calc(var(--b) + 0.5px)) 0 100% / calc(var(--b) * 2) calc(var(--b) * 2) repeat-x,
+    radial-gradient(circle at 50% 50%, #000 var(--b), #0000 calc(var(--b) + 0.5px)) 0 0 / calc(var(--b) * 2) calc(var(--b) * 2) repeat-y,
+    radial-gradient(circle at 50% 50%, #000 var(--b), #0000 calc(var(--b) + 0.5px)) 100% 0 / calc(var(--b) * 2) calc(var(--b) * 2) repeat-y,
+    linear-gradient(#000, #000) center / calc(100% - var(--b) * 2) calc(100% - var(--b) * 2) no-repeat;
+  pointer-events: none;
+}
+
+.photo-frame > span,
+.photo-frame > img {
+  position: relative;
+  z-index: 1;
+}
+
+.photo-frame > span {
+  background: #F8F1E4;
+}
+
+.photo-frame > img {
+  position: absolute;
+  inset: 22px;
+  display: block;
+  width: calc(100% - 44px);
+  height: calc(100% - 44px);
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+.journal-type-content {
+  flex: 1;
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.journal-type-content h2 {
+  margin: 0 0 12px;
+  color: #6B4A3A;
+  font: 500 clamp(22px, 3vw, 30px)/1.25 "Aprila", sans-serif;
+}
+
+.type-title {
+  --hl: #F4C6D7;
+  display: inline;
+  padding: 0 0.3em;
+  background-image: linear-gradient(
+    transparent 52%,
+    var(--hl) 52%,
+    var(--hl) 92%,
+    transparent 92%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  border-radius: 0.35em 0.6em 0.4em 0.55em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.journal-type-item:nth-child(4n + 1) .type-title {
+  --hl: #F4C6D7;
+}
+
+.journal-type-item:nth-child(4n + 2) .type-title {
+  --hl: #CFE0BE;
+}
+
+.journal-type-item:nth-child(4n + 3) .type-title {
+  --hl: #F7E4A6;
+}
+
+.journal-type-item:nth-child(4n + 4) .type-title {
+  --hl: #D9CFEA;
+}
+
+.journal-type-description {
+  max-width: 760px;
+  min-height: 72px;
+  margin: 0;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --journal-img-size: min(220px, calc(100vw - 32px));
+  }
+
+  .journal-types-banner {
+    min-height: 210px;
+    padding: 56px 16px 32px;
+  }
+
+  .journal-types-banner-placeholder {
+    inset: 14px 12px;
+  }
+
+  .journal-types-banner h1 {
+    padding: 14px;
+  }
+
+  .journal-types-home-link {
+    top: 18px;
+    left: 18px;
+  }
+
+  .journal-type-list {
+    width: calc(100% - 32px);
+    padding-top: 24px;
+  }
+
+  .journal-type-item {
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+
+  .photo-frame {
+    width: var(--journal-img-size);
+    flex-basis: auto;
+  }
+
+  .journal-type-content {
+    width: 100%;
+  }
+}
