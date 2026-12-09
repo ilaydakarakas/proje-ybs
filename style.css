@@ -294,6 +294,15 @@ body {
   display: none;
 }
 
+<<<<<<< HEAD
+=======
+.site-search-results li {
+  padding: 8px;
+  color: var(--ink-light);
+  font: 14px Georgia, "Times New Roman", serif;
+}
+
+>>>>>>> 19b9dc8da2bca353d8f67ba81ff66803d09d9ecc
 .site-search-results button,
 .site-search-results a {
   display: block;
@@ -314,12 +323,15 @@ body {
   background: rgba(168, 189, 123, 0.2);
 }
 
+<<<<<<< HEAD
 .site-search-results li {
   padding: 8px;
   color: var(--ink-light);
   font: 14px Georgia, "Times New Roman", serif;
 }
 
+=======
+>>>>>>> 19b9dc8da2bca353d8f67ba81ff66803d09d9ecc
 .save-bookmark-button {
   width: 40px;
   padding: 0;
