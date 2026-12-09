@@ -1,11 +1,3 @@
-@font-face {
-  font-family: "Aprila";
-  src: url("../Aprila-Font/Aprila-Medium.otf") format("opentype");
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-}
-
 .junk-journal-page {
   min-height: 100dvh;
   background: var(--cream);

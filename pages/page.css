@@ -16,6 +16,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Aprila";
+  src: url("../Aprila-Font/Aprila-Medium.otf") format("opentype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --cream: #F9F1E3;
@@ -89,7 +97,8 @@ body {
   top: 24px;
   z-index: 1;
   color: var(--brown);
-  font-family: "Lambada", "Segoe Print", cursive;
+  font-family: "Aprila", sans-serif;
+  font-weight: 500;
   text-decoration: none;
 }
 
