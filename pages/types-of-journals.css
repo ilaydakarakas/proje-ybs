@@ -46,22 +46,6 @@
   text-align: center;
 }
 
-.journal-types-home-link {
-  position: absolute;
-  z-index: 2;
-  top: 26px;
-  left: 28px;
-  color: #6B4A3A;
-  font-family: "Aprila", sans-serif;
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.journal-types-home-link:focus-visible {
-  outline: 2px solid #6B4A3A;
-  outline-offset: 4px;
-}
-
 .journal-type-list {
   width: min(1120px, calc(100% - 40px));
   margin: 0 auto;
@@ -213,11 +197,6 @@
 
   .journal-types-banner h1 {
     padding: 14px;
-  }
-
-  .journal-types-home-link {
-    top: 18px;
-    left: 18px;
   }
 
   .journal-type-list {

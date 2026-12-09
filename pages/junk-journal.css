@@ -29,8 +29,15 @@
 .junk-section h2 {
   margin: 0 0 14px;
   color: #49364D;
-  font: 400 clamp(26px, 3.2vw, 36px)/1.2 "Aprila", "Singsong", "Lambada", "Segoe Print", cursive;
+  font: 400 clamp(26px, 3.2vw, 36px)/1.2 "Roca", Georgia, serif;
   text-transform: lowercase;
+}
+
+.cap-letter {
+  font-size: 1.3em;
+  line-height: 0.8;
+  vertical-align: baseline;
+  text-transform: none;
 }
 
 .junk-section p,
@@ -135,8 +142,9 @@
 
 .junk-supplies h3 {
   margin: 0 0 14px;
-  color: #6B4A3A;
-  font: 500 clamp(22px, 2.7vw, 30px)/1.25 "Aprila", "Lambada", "Segoe Print", cursive;
+  color: #49364D;
+  font: 400 clamp(26px, 3.2vw, 36px)/1.2 "Roca", Georgia, serif;
+  text-transform: lowercase;
 }
 
 .junk-materials {
@@ -152,7 +160,7 @@
 }
 
 .junk-comparison {
-  margin: 0;
+  margin: 30px 0 0;
 }
 
 .junk-comparison .junk-text-flow {
