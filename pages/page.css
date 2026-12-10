@@ -91,6 +91,23 @@ body {
   text-align: center;
 }
 
+.back-link {
+  position: absolute;
+  left: 24px;
+  top: 24px;
+  z-index: 1;
+  color: var(--brown);
+  font-family: "Aprila", sans-serif;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.back-link:hover,
+.back-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .subpage-main {
   width: min(1120px, calc(100% - 32px));
   margin: 0 auto;
@@ -202,6 +219,11 @@ body {
   .subpage-main {
     width: min(100% - 24px, 1120px);
     padding-top: 34px;
+  }
+
+  .back-link {
+    left: 16px;
+    top: 18px;
   }
 
   .document-grid,
