@@ -50,11 +50,6 @@
   content: none;
 }
 
-.planner-header .back-link {
-  top: 16px;
-  left: 20px;
-}
-
 .planner-title-frame {
   position: relative;
   width: min(100%, 1000px);
@@ -539,11 +534,6 @@
 
   .planner-header {
     padding: 54px 16px 32px;
-  }
-
-  .planner-header .back-link {
-    top: 16px;
-    left: 16px;
   }
 
   .planner-title-frame {

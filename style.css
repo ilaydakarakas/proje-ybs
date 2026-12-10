@@ -61,7 +61,6 @@
 html,
 body {
   width: 100%;
-  min-height: 100%;
   margin: 0;
   padding: 0;
   overflow-x: hidden;
@@ -685,7 +684,7 @@ body {
   }
 
   .writing-area {
-    min-height: 1000px;
+    min-height: 0;
   }
 
   .character-row {
@@ -700,10 +699,12 @@ body {
   }
 
   .journal-history-card {
+    position: relative;
     left: 0;
     right: 0;
     margin-inline: auto;
-    bottom: 24px;
+    bottom: auto;
+    margin-bottom: 36px;
     width: calc(100% - 32px);
     max-height: 62vh;
   }

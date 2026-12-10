@@ -35,7 +35,7 @@ if (siteNavbar && siteNavToggle) {
     if (!query) return;
 
     const headings = [...document.querySelectorAll(
-      ".journal-board h1, .journal-board h2, .journal-board h3, .journal-types-banner h1, .journal-type-content h2"
+      ".journal-board h1, .journal-board h2, .journal-board h3, .journal-types-banner h1, .journal-type-content h2, .planner-title-frame h1, .planner-card h2, .junk-journal-page h1, .junk-section h2, .junk-section h3, .writing-ideas-page h1, .topic-picker__option"
     )].map((heading) => ({
       label: heading.textContent.replace(/[★♥]/g, "").trim(),
       element: heading
