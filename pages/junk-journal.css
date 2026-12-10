@@ -12,6 +12,7 @@
 }
 
 .junk-paper {
+  --band-gutter: clamp(32px, 5vw, 64px);
   position: relative;
   min-width: 0;
   padding: clamp(32px, 5vw, 64px);
@@ -22,8 +23,41 @@
 }
 
 .junk-section {
+  position: relative;
+  isolation: isolate;
   min-width: 0;
   margin: 0 0 30px;
+  margin-inline: calc(var(--band-gutter) * -1);
+  padding-inline: var(--band-gutter);
+}
+
+.band-light {
+  --band-color: var(--cream);
+}
+
+.band-dark {
+  --band-color: #EFE3D0;
+}
+
+.band::before {
+  position: absolute;
+  z-index: -1;
+  inset: -20px 0;
+  background: var(--band-color);
+  content: "";
+  pointer-events: none;
+}
+
+.junk-introduction::before {
+  top: -40px;
+}
+
+.junk-materials-section::before {
+  top: -18px;
+}
+
+.junk-comparison::before {
+  bottom: -40px;
 }
 
 .junk-section h2 {
@@ -131,16 +165,346 @@
 }
 
 .junk-supplies h2,
-.junk-supplies h3 {
+.junk-materials-section h3 {
   text-align: center;
 }
 
-.junk-supplies-image {
+.supplies-board {
+  position: relative;
+  isolation: isolate;
   width: min(76%, 760px);
-  margin: 8px auto 28px;
+  aspect-ratio: 16 / 9;
+  margin: 8px auto 40px;
+  overflow: visible;
+  border-radius: 8px;
+  background-color: #FAF8F1;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 23px, rgba(132, 119, 99, 0.14) 23px 24px),
+    repeating-linear-gradient(90deg, transparent 0 23px, rgba(132, 119, 99, 0.14) 23px 24px);
+  box-shadow: 0 5px 8px rgba(45, 43, 41, 0.2);
 }
 
-.junk-supplies h3 {
+.supplies-item {
+  position: absolute;
+  top: var(--item-y);
+  left: var(--item-x);
+  z-index: var(--item-z);
+  display: block;
+  width: var(--item-width);
+  max-width: none;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-drag: none;
+  transform: translate(-50%, -50%) rotate(var(--item-rotation, 0deg));
+  transform-origin: center;
+  transition: transform 250ms ease-out, filter 250ms ease-out, opacity 250ms ease-out;
+}
+
+.supplies-item--tray {
+  cursor: default;
+  pointer-events: none;
+  --item-x: 49.7%;
+  --item-y: 50.7%;
+  --item-width: 51.6%;
+  --item-rotation: 90deg;
+  --item-z: 1;
+}
+
+.supplies-board.is-calibrating .supplies-item {
+  cursor: move;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.supplies-item--map {
+  --item-x: 47.3%;
+  --item-y: 47.5%;
+  --item-width: 10.6%;
+  --item-z: 2;
+}
+
+.supplies-item--receipt {
+  --item-x: 56.1%;
+  --item-y: 53.3%;
+  --item-width: 11%;
+  --item-z: 3;
+}
+
+.supplies-item--oldpages {
+  --item-x: 71.3%;
+  --item-y: 43.8%;
+  --item-width: 9.8%;
+  --item-z: 4;
+}
+
+.supplies-item--fabric {
+  --item-x: 27.9%;
+  --item-y: 54.4%;
+  --item-width: 10.9%;
+  --item-z: 5;
+}
+
+.supplies-item--washi {
+  --item-x: 36%;
+  --item-y: 37.3%;
+  --item-width: 17.3%;
+  --item-z: 6;
+}
+
+.supplies-item--clip {
+  --item-x: 46.1%;
+  --item-y: 25.9%;
+  --item-width: 9%;
+  --item-z: 7;
+}
+
+.supplies-item--stamp {
+  --item-x: 59.5%;
+  --item-y: 27.5%;
+  --item-width: 12.2%;
+  --item-z: 8;
+}
+
+.supplies-item--shavings {
+  --item-x: 39.25%;
+  --item-y: 54.75%;
+  --item-width: 6.3%;
+  --item-z: 9;
+}
+
+.supplies-item--pens {
+  --item-x: 65%;
+  --item-y: 63.1%;
+  --item-width: 18.8%;
+  --item-rotation: 90deg;
+  --item-z: 10;
+}
+
+.supplies-item--ticket {
+  --item-x: 39.4%;
+  --item-y: 70%;
+  --item-width: 23.1%;
+  --item-z: 11;
+}
+
+.supplies-item--ribbon {
+  --item-x: 53.7%;
+  --item-y: 71.4%;
+  --item-width: 8.7%;
+  --item-z: 12;
+}
+
+.supplies-item:is(:hover, :focus-visible, .is-tag-hovered) {
+  z-index: 40;
+  filter: drop-shadow(0 6px 10px rgba(60, 40, 40, 0.28));
+  transform: translate(-50%, calc(-50% - 3px)) rotate(var(--item-rotation, 0deg)) scale(1.17);
+}
+
+.supplies-item.is-active {
+  z-index: 80;
+  filter: drop-shadow(0 6px 10px rgba(60, 40, 40, 0.28));
+  transform: translate(-50%, -50%) rotate(var(--item-rotation, 0deg)) scale(1.7);
+}
+
+.supplies-item.is-active:is(:hover, :focus-visible, .is-tag-hovered) {
+  transform: translate(-50%, calc(-50% - 3px)) rotate(var(--item-rotation, 0deg)) scale(1.7);
+}
+
+.supplies-board.has-active-item .supplies-item:not(.is-active) {
+  opacity: 0.85;
+}
+
+.supplies-arrows {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: #6B4A5A;
+  pointer-events: none;
+}
+
+.supplies-arrow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.supplies-tag {
+  position: absolute;
+  z-index: 60;
+  top: var(--tag-y);
+  left: var(--tag-x);
+  padding: 0.3em 0.5em;
+  border: 1px solid rgba(57, 52, 58, 0.2);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(45, 43, 41, 0.13);
+  color: #49364D;
+  font: clamp(10px, 1.1vw, 15px)/1.1 "Roca", Georgia, serif;
+  appearance: none;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transform: translate(-50%, -50%) rotate(var(--tag-rotation));
+  transition: transform 180ms ease-out, filter 180ms ease-out;
+}
+
+.supplies-tag:hover,
+.supplies-tag:focus-visible {
+  z-index: 70;
+  filter: drop-shadow(0 3px 4px rgba(45, 43, 41, 0.2));
+  transform: translate(-50%, -50%) rotate(var(--tag-rotation)) scale(1.04);
+}
+
+.supplies-tag[aria-pressed="true"] {
+  z-index: 75;
+}
+
+.supplies-tag--washi,
+.supplies-tag--stamp,
+.supplies-tag--shavings,
+.supplies-tag--ribbon,
+.supplies-tag--fabric {
+  background: #E9DCC3;
+}
+
+.supplies-tag--clip,
+.supplies-tag--oldpages,
+.supplies-tag--pens,
+.supplies-tag--ticket {
+  background: #F4C9D3;
+}
+
+.supplies-tag--washi {
+  --tag-x: 10%;
+  --tag-y: 23%;
+  --tag-rotation: -3deg;
+}
+
+.supplies-tag--washi::before,
+.supplies-tag--washi::after {
+  position: absolute;
+  width: 18px;
+  height: 5px;
+  background: #A8BDDE;
+  content: "";
+}
+
+.supplies-tag--washi::before {
+  top: -3px;
+  left: -4px;
+  transform: rotate(-12deg);
+}
+
+.supplies-tag--washi::after {
+  right: -4px;
+  bottom: -3px;
+  transform: rotate(12deg);
+}
+
+.supplies-tag--clip {
+  --tag-x: 19%;
+  --tag-y: 7%;
+  --tag-rotation: 2deg;
+}
+
+.supplies-tag--stamp {
+  --tag-x: 84%;
+  --tag-y: 7%;
+  --tag-rotation: -1.5deg;
+}
+
+.supplies-tag--oldpages {
+  --tag-x: 91%;
+  --tag-y: 37%;
+  --tag-rotation: 2.5deg;
+}
+
+.supplies-tag--shavings {
+  --tag-x: 11%;
+  --tag-y: 42%;
+  --tag-rotation: -2deg;
+}
+
+.supplies-tag--pens {
+  --tag-x: 84%;
+  --tag-y: 84%;
+  --tag-rotation: 1.5deg;
+}
+
+.supplies-tag--ribbon {
+  --tag-x: 53%;
+  --tag-y: 96%;
+  --tag-rotation: -3deg;
+}
+
+.supplies-tag--ticket {
+  --tag-x: 13%;
+  --tag-y: 87%;
+  --tag-rotation: 2deg;
+}
+
+.supplies-tag--fabric {
+  --tag-x: 10%;
+  --tag-y: 60%;
+  --tag-rotation: -2.5deg;
+}
+
+.supplies-calibration-panel {
+  position: absolute;
+  z-index: 100;
+  top: 8px;
+  left: 8px;
+  width: min(280px, calc(100% - 16px));
+  max-height: calc(100% - 16px);
+  overflow: auto;
+  padding: 10px;
+  border: 1px solid rgba(57, 52, 58, 0.25);
+  border-radius: 6px;
+  background: rgba(249, 241, 227, 0.97);
+  box-shadow: 0 4px 12px rgba(45, 43, 41, 0.2);
+  color: #49364D;
+  font-size: 12px;
+}
+
+.supplies-calibration-panel pre {
+  max-height: 180px;
+  overflow: auto;
+  font: inherit;
+  white-space: pre-wrap;
+}
+
+.supplies-calibration-panel button {
+  padding: 5px 8px;
+  border: 1px solid rgba(57, 52, 58, 0.3);
+  border-radius: 4px;
+  background: #F4C9D3;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.supplies-calibration-panel [data-calibration-status] {
+  margin: 6px 0 0;
+}
+
+.junk-materials-section {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.junk-materials-section h3 {
   margin: 0 0 14px;
   color: #49364D;
   font: 400 clamp(26px, 3.2vw, 36px)/1.2 "Roca", Georgia, serif;
@@ -160,7 +524,8 @@
 }
 
 .junk-comparison {
-  margin: 30px 0 0;
+  margin-top: 30px;
+  margin-bottom: 0;
 }
 
 .junk-comparison .junk-text-flow {
@@ -264,6 +629,7 @@
 @media (max-width: 900px) {
   .junk-paper {
     padding: 54px 34px 78px;
+    --band-gutter: 34px;
   }
 
   .junk-snoopy-image {
@@ -274,7 +640,7 @@
     width: min(calc(36% + 84px), 354px);
   }
 
-  .junk-supplies-image {
+  .supplies-board {
     width: 84%;
   }
 
@@ -291,10 +657,20 @@
 
   .junk-paper {
     padding: 56px 18px 70px;
+    --band-gutter: 18px;
   }
 
   .junk-section {
     margin-bottom: 28px;
+  }
+
+  .supplies-board {
+    width: 100%;
+    margin: 12px auto 34px;
+  }
+
+  .junk-supplies {
+    margin-bottom: 22px;
   }
 
   .junk-snoopy-image,
@@ -304,7 +680,6 @@
 
   .junk-snoopy-image,
   .junk-sunny-image,
-  .junk-supplies-image,
   .junk-comparison-image {
     float: none;
     width: 100%;
@@ -352,5 +727,39 @@
 
   .junk-lightbox-next {
     right: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .supplies-arrows {
+    display: none;
+  }
+
+  .supplies-tag--washi {
+    --tag-x: 14%;
+  }
+
+  .supplies-tag--fabric {
+    --tag-x: 18%;
+  }
+
+  .supplies-tag--ticket {
+    --tag-x: 19%;
+  }
+
+  .supplies-tag--oldpages {
+    --tag-x: 82%;
+  }
+
+  .supplies-tag--shavings {
+    --tag-x: 16%;
+  }
+
+  .supplies-tag--ribbon {
+    --tag-y: 92%;
+  }
+
+  .supplies-tag {
+    padding: 0.25em 0.3em;
   }
 }

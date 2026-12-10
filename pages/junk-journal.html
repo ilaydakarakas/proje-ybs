@@ -63,7 +63,7 @@
   </header>
   <main class="junk-journal-main">
     <article class="junk-paper">
-      <section class="junk-section junk-introduction">
+      <section class="junk-section junk-introduction band band-light">
         <h2><span class="cap-letter">W</span>hat <span class="cap-letter">I</span>s <span class="cap-letter">J</span>unk <span class="cap-letter">J</span>ournal</h2>
         <div class="junk-text-flow">
           <button class="junk-image-trigger junk-snoopy-image" type="button" aria-label="Open the Snoopy junk journal photo" data-full-src="../junk%20journal/junk2%20.jpg">
@@ -74,7 +74,7 @@
         </div>
       </section>
 
-      <section class="junk-section junk-history">
+      <section class="junk-section junk-history band band-dark">
         <div class="junk-text-flow">
           <button class="junk-image-trigger junk-sunny-image" type="button" aria-label="Open the Sunny Angel journal photo" data-full-src="../junk%20journal/junk3.jpg">
             <img src="../junk%20journal/junk3.jpg" width="736" height="981" alt="Sunny Angel journal spread with yellow packaging and keepsakes" loading="lazy">
@@ -85,11 +85,59 @@
         </div>
       </section>
 
-      <section class="junk-section junk-supplies">
+      <section class="junk-section junk-supplies band band-light">
         <h2><span class="cap-letter">S</span>upplies</h2>
-        <button class="junk-image-trigger junk-supplies-image" type="button" aria-label="Open the junk journal supplies photo" data-full-src="../junk%20journal/supplies.jpg">
-          <img src="../junk%20journal/supplies.jpg" width="1308" height="736" alt="Decorative tray with washi tape, clips, stamps, old pages, fabric, tickets, ribbons, and colorful pens" loading="lazy">
-        </button>
+        <div class="supplies-board" role="group" aria-label="Junk journal supplies">
+          <img class="supplies-item supplies-item--tray" src="../supplies/tray.png" alt="" data-supply-item="tray" draggable="false">
+          <img class="supplies-item supplies-item--map" src="../supplies/map.png" alt="Map" aria-label="Map" role="button" aria-pressed="false" tabindex="0" data-supply-item="map" draggable="false">
+          <img class="supplies-item supplies-item--receipt" src="../supplies/receipts.png" alt="Receipt" aria-label="Receipt" role="button" aria-pressed="false" tabindex="0" data-supply-item="receipt" draggable="false">
+          <img class="supplies-item supplies-item--oldpages" src="../supplies/oldpages.png" alt="Old Book Pages" aria-label="Old Book Pages" role="button" aria-pressed="false" tabindex="0" data-supply-item="oldpages" draggable="false">
+          <img class="supplies-item supplies-item--fabric" src="../supplies/fabricscrap.png" alt="Fabric Scrap" aria-label="Fabric Scrap" role="button" aria-pressed="false" tabindex="0" data-supply-item="fabric" draggable="false">
+          <img class="supplies-item supplies-item--washi" src="../supplies/washitape.png" alt="Washi Tape" aria-label="Washi Tape" role="button" aria-pressed="false" tabindex="0" data-supply-item="washi" draggable="false">
+          <img class="supplies-item supplies-item--clip" src="../supplies/clips.png" alt="Binder Clip" aria-label="Binder Clip" role="button" aria-pressed="false" tabindex="0" data-supply-item="clip" draggable="false">
+          <img class="supplies-item supplies-item--stamp" src="../supplies/postagestamp.png" alt="Postage Stamp" aria-label="Postage Stamp" role="button" aria-pressed="false" tabindex="0" data-supply-item="stamp" draggable="false">
+          <img class="supplies-item supplies-item--shavings" src="../supplies/junks.png" alt="Pencil Shavings" aria-label="Pencil Shavings" role="button" aria-pressed="false" tabindex="0" data-supply-item="shavings" draggable="false">
+          <img class="supplies-item supplies-item--pens" src="../supplies/pencils.png" alt="Multicolor Pens" aria-label="Multicolor Pens" role="button" aria-pressed="false" tabindex="0" data-supply-item="pens" draggable="false">
+          <img class="supplies-item supplies-item--ticket" src="../supplies/concertticket.png" alt="Concert Ticket" aria-label="Concert Ticket" role="button" aria-pressed="false" tabindex="0" data-supply-item="ticket" draggable="false">
+          <img class="supplies-item supplies-item--ribbon" src="../supplies/ribbons%26laces.png" alt="Ribbon Bow" aria-label="Ribbon Bow" role="button" aria-pressed="false" tabindex="0" data-supply-item="ribbon" draggable="false">
+
+          <svg class="supplies-arrows" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs>
+              <marker id="supplies-arrowhead" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4" markerHeight="4" markerUnits="strokeWidth" orient="auto">
+                <path d="M1 1 8.5 5 1 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </marker>
+            </defs>
+            <path class="supplies-arrow supplies-arrow--washi" d="M16.5 24 C20 26 23 32 26.8 36.3" marker-end="url(#supplies-arrowhead)"></path>
+            <path class="supplies-arrow supplies-arrow--clip" d="M26 9.5 C31 11 36 15 40.8 20" marker-end="url(#supplies-arrowhead)"></path>
+            <path class="supplies-arrow supplies-arrow--stamp" d="M76.5 10.5 C72 13 66 16 60.3 21.4" marker-end="url(#supplies-arrowhead)"></path>
+            <path class="supplies-arrow supplies-arrow--oldpages" d="M82.5 39 C81 40 79 42 77 42.8" marker-end="url(#supplies-arrowhead)"></path>
+            <path class="supplies-arrow supplies-arrow--shavings" d="M18.2 42 C28 38 44 54 35.3 54.75" marker-end="url(#supplies-arrowhead)"></path>
+            <path class="supplies-arrow supplies-arrow--pens" d="M75 82 C75 79 75 76 74.2 73.8" marker-end="url(#supplies-arrowhead)"></path>
+            <path class="supplies-arrow supplies-arrow--ribbon" d="M53 91 C54 88 55 83 54.5 78" marker-end="url(#supplies-arrowhead)"></path>
+            <path class="supplies-arrow supplies-arrow--ticket" d="M20 84 C23 80 26 74 29.1 70" marker-end="url(#supplies-arrowhead)"></path>
+            <path class="supplies-arrow supplies-arrow--fabric" d="M17 60 C19 59 20 57 21.6 55.4" marker-end="url(#supplies-arrowhead)"></path>
+          </svg>
+
+          <button class="supplies-tag supplies-tag--washi" type="button" data-supply-tag="washi" aria-pressed="false">Washi Tape</button>
+          <button class="supplies-tag supplies-tag--clip" type="button" data-supply-tag="clip" aria-pressed="false">Binder Clip</button>
+          <button class="supplies-tag supplies-tag--stamp" type="button" data-supply-tag="stamp" aria-pressed="false">Postage Stamp</button>
+          <button class="supplies-tag supplies-tag--oldpages" type="button" data-supply-tag="oldpages" aria-pressed="false">Old Book Pages</button>
+          <button class="supplies-tag supplies-tag--shavings" type="button" data-supply-tag="shavings" aria-pressed="false">Pencil Shavings</button>
+          <button class="supplies-tag supplies-tag--pens" type="button" data-supply-tag="pens" aria-pressed="false">Multicolor Pens</button>
+          <button class="supplies-tag supplies-tag--ribbon" type="button" data-supply-tag="ribbon" aria-pressed="false">Ribbon Bow</button>
+          <button class="supplies-tag supplies-tag--ticket" type="button" data-supply-tag="ticket" aria-pressed="false">Concert Ticket</button>
+          <button class="supplies-tag supplies-tag--fabric" type="button" data-supply-tag="fabric" aria-pressed="false">Fabric Scrap</button>
+
+          <aside class="supplies-calibration-panel" aria-label="Supplies board calibration" hidden>
+            <strong>Calibration</strong>
+            <pre data-calibration-output></pre>
+            <button type="button" data-copy-calibration>Copy values</button>
+            <p data-calibration-status aria-live="polite"></p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="junk-section junk-materials-section band band-dark">
         <h3><span class="cap-letter">M</span>aterials and <span class="cap-letter">T</span>echniques</h3>
         <div class="junk-materials">
           <div>
@@ -106,7 +154,7 @@
         </div>
       </section>
 
-      <section class="junk-section junk-comparison">
+      <section class="junk-section junk-comparison band band-light">
         <h2><span class="cap-letter">C</span>omparison with <span class="cap-letter">S</span>crapbooks</h2>
         <div class="junk-text-flow">
           <button class="junk-image-trigger junk-comparison-image" type="button" aria-label="Open the scrapbook collage" data-full-src="../junk%20journal/comp.png">
